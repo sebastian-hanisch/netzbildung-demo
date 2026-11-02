@@ -77,8 +77,8 @@ st.markdown(
     """
 Betriebe entscheiden, mit wem sie sich **verbinden**. Eine Verbindung kostet beide, und der Nutzen aus einem anderen Betrieb **klingt mit dem Abstand ab**. Eine Verbindung entsteht nur, wenn **beide zustimmen**.
 Ein Netz heißt **paarweise stabil**, wenn niemand eine Verbindung gern kappt und sich kein Paar gern verbinden würde; **effizient**, wenn die Summe aller Nutzen am größten ist. Die Demo fragt: **Entsteht von selbst
-das gemeinsam beste Netz?** Meist nicht: Oft gibt es eine Lücke, und manchmal entsteht das Netz gar nicht. Zusammenfluss der Reihe **Spiele auf Netzen**: Dieselben Netze werden auf Ausfallrisiko geprüft (Stück 6), und mit dem
-Nutzen des Netzwerkspiels (Stück 3) verschwindet die Lücke. Die Betriebe sind synthetisch, es gibt keine Daten echter Firmen.
+das gemeinsam beste Netz?** Oft nicht: Bei n = 6 gibt es in 35 % der Rasterzellen eine Lücke, und manchmal entsteht das Netz gar nicht. Zusammenfluss der Reihe **Spiele auf Netzen**: Dieselben Netze werden auf Ausfallrisiko geprüft (Stück 6), und mit dem
+Nutzen des Netzwerkspiels (Stück 3) gibt es in den gerechneten Zellen keine Lücke. Die Betriebe sind synthetisch, es gibt keine Daten echter Firmen.
 
 Weiter unten: vier Abschnitte **🔬 Experiment**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -90,7 +90,7 @@ with st.expander("So funktioniert die Netzbildung", expanded=True):
 1. **Der Nutzen.** Betrieb $i$ erhält von jedem erreichbaren Betrieb $j$ den Nutzen $\\delta^{d(i,j)}$ ($d$ = Zahl der Verbindungen auf dem kürzesten Weg, $0 < \\delta < 1$) und zahlt $c$ je eigener Verbindung: $u_i = \\sum_{j \\ne i} \\delta^{d(i,j)} - c \\cdot \\text{Grad}_i$.
 2. **Stabil.** Ein Netz ist **paarweise stabil**, wenn kein Betrieb durch Kappen einer seiner Verbindungen gewinnt und kein Paar, das nicht verbunden ist, durch eine Verbindung so gewinnt, dass einer strikt und der andere mindestens schwach besser steht.
 3. **Effizient.** Das Netz mit der größten Summe der Nutzen. Bei kleinen Kosten ist es das vollständige Netz, bei mittleren ein **Stern**, bei großen das leere Netz (Handformeln von Jackson und Wolinsky, hier gemessen).
-4. **Die Lücke.** Der Stern ist stabil nur für $\\delta - \\delta^2 \\le c \\le \\delta$; darüber würden sich zwei Blätter nicht verbinden und die Blätter den Stern verlassen. Dann ist das beste stabile Netz schlechter, manchmal das leere.
+4. **Die Lücke.** Der Stern ist stabil nur für $\\delta - \\delta^2 \\le c \\le \\delta$; unterhalb würden sich zwei Blätter verbinden, oberhalb kappt das Zentrum eine Verbindung. Ist der Stern effizient, aber (wegen $c > \\delta$) nicht stabil, so ist das beste stabile Netz schlechter, manchmal das leere.
         """
     )
 
@@ -199,7 +199,7 @@ st.markdown(
 | **Beidseitige Zustimmung** | Zahlt nur einer die Verbindung (einseitiges Kaufen, Bala und Goyal 2000; Fabrikant u. a. 2003), ist es ein anderes Spiel mit anderen Gleichgewichten. | – |
 | **Alle Betriebe gleich** | Verschieden große Betriebe verändern, wer Hub wird; die Handformeln gelten nur für gleiche. | – |
 | **Nutzen klingt mit dem Abstand ab, Kosten je Verbindung fest** | Andere Nutzenformen ändern die Schwellen und die Lücke; mit dem Nutzen des Netzwerkspiels verschwindet sie hier (Experiment 4). | Stück 3 (Netzwerkspiel) |
-| **n höchstens 6** | Größere Netze werden nicht aufgezählt (n = 7 hat über zwei Millionen beschriftete Netze); die Lücke wächst mit n (Tabellen der README). | – |
+| **n höchstens 6** | Größere Netze werden nicht aufgezählt (n = 7 hat über zwei Millionen beschriftete Netze); die Lücke wuchs von n = 4 bis n = 6 (Tabellen der README), für größere n ist das nicht belegt. | – |
 | **Keine Kostenteilung, keine Verhandlung** | Ausgleichszahlungen könnten das leere Netz verhindern. | Verhandeln-Linie |
 | **Zufallsdynamik ohne Fehler** | Mit Fehlern (Jackson und Watts 2002) wählt die Dynamik unter den stabilen Netzen und Zyklen; das ist nicht gerechnet. | – |
 | **Ausfallrisiko aus Stück 6** | Die Robustheit des Sterns hängt an der Annahme, dass Firmen mit wenigen Forderungen mehr externe Mittel haben. | Stück 6 (Zahlungsketten) |

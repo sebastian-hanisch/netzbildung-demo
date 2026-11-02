@@ -248,7 +248,7 @@ def game_gap(n: int, delta_game: float = C.GAME_DELTA, costs=C.GAME_COSTS) -> di
 def verdict_game(res: dict, n: int) -> tuple[str, str]:
     if res["gaps"] == 0:
         return "info", (f"Mit dem Nutzen des Netzwerkspiels (Komplemente, δ = {_num(C.GAME_DELTA)}) ist das beste stabile Netz bei n = {n} in **allen {res['cells']} Zellen** effizient: "
-                        "Wo Nachbarn einander verstärken, lohnt jede weitere Verbindung für beide, und stabil und effizient fallen zusammen.")
+                        "Bei hohen Kosten ist das leere Netz stabil und effizient, wo Verbindungen lohnen, verstärken Nachbarn einander, und stabil und effizient fallen ebenfalls zusammen.")
     return "warning", f"Mit dem Nutzen des Netzwerkspiels ist das beste stabile Netz bei n = {n} in {res['gaps']} von {res['cells']} Zellen nicht effizient."
 
 

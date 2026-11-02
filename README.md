@@ -3,7 +3,7 @@
 <!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
 **[→ Demo live ausprobieren](https://sebastianhanisch-netzbildung-demo.streamlit.app/)** -->
 
-Viertes und letztes Stück der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“, **Zusammenfluss** der Stücke [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo) (Stück 3), [oeffentliche-gueter-netz-demo](https://github.com/sebastian-hanisch/oeffentliche-gueter-netz-demo) (Stück 4) und [zahlungsketten-demo](https://github.com/sebastian-hanisch/zahlungsketten-demo) (Stück 6). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Verbindungsmodell** von Jackson und Wolinsky mit **paarweiser Stabilität**. Vehikel: Betriebe (Spediteure, Subunternehmer) entscheiden, mit wem sie sich vernetzen; eine Verbindung kostet beide, der Nutzen eines anderen Betriebs klingt mit dem Abstand ab. Es gibt keine Daten echter Betriebe.
+Stück 5, das letzte der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“, **Zusammenfluss** der Stücke [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo) (Stück 3), [oeffentliche-gueter-netz-demo](https://github.com/sebastian-hanisch/oeffentliche-gueter-netz-demo) (Stück 4) und [zahlungsketten-demo](https://github.com/sebastian-hanisch/zahlungsketten-demo) (Stück 6). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Verbindungsmodell** von Jackson und Wolinsky mit **paarweiser Stabilität**. Vehikel: Betriebe (Spediteure, Subunternehmer) entscheiden, mit wem sie sich vernetzen; eine Verbindung kostet beide, der Nutzen eines anderen Betriebs klingt mit dem Abstand ab. Es gibt keine Daten echter Betriebe.
 
 ## Warum dieses Problem
 
@@ -11,8 +11,8 @@ Bisher waren die Netze gegeben. Hier entstehen sie, und jede Verbindung braucht 
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-- **Der Plan nannte „in 33 % der Zellen ist das beste stabile Netz nicht effizient“ für n = 6 mit 116 Zellen aus einer ersten Vormessung.** Mit dem Raster dieser Demo (4 Werte von δ, 79 Kosten, 316 Zellen je n) sind es 23 / 30 / 35 % für n = 4 / 5 / 6, die Lücke wächst also mit n (Tabelle 1).
-- **Das Netz entsteht gar nicht:** Im größeren Teil dieser Lücke ist das beste stabile Netz das **leere** (bei n = 6 in 96 von 230 Zellen mit positivem Optimum). Der „Preis der Stabilität“ ist dort unbegrenzt und wird deshalb nur für die Zellen berichtet, in denen das beste stabile Netz positive Wohlfahrt hat.
+- **Der Plan nannte „in 33 % der Zellen ist das beste stabile Netz nicht effizient“ für n = 6 mit 116 Zellen aus einer ersten Vormessung.** Mit dem Raster dieser Demo (4 Werte von δ, 79 Kosten, 316 Zellen je n) sind es 23 / 30 / 35 % für n = 4 / 5 / 6 (Anteile der Rasterzellen, 74 / 94 / 110 von 316), die Lücke wächst also von n = 4 bis n = 6 (Tabelle 1).
+- **Das Netz entsteht gar nicht:** Im größeren Teil dieser Lücke ist das beste stabile Netz das **leere** (bei n = 6 in 96 der 110 Lückenzellen; bezogen auf die Zellen mit positivem Optimum sind es 96 von 230). Der „Preis der Stabilität“ ist dort unbegrenzt und wird deshalb nur für die Zellen berichtet, in denen das beste stabile Netz positive Wohlfahrt hat.
 - **Handformeln von Jackson und Wolinsky** (aus der Sekundärquelle) stimmen mit der Aufzählung überein, mit zwei Ausnahmen genau auf der Schwelle, wo zwei Netze gleich gut sind (Tabelle 2).
 - **Der Gegenbefund zu Stück 3 und der Befund zu Stück 6** (Tabellen 5 und 6) stehen im Plan als Brücken; sie sind hier gemessen.
 
@@ -31,7 +31,7 @@ Die Ergebnisansicht zeigt ein wählbares Netz (Standardgestalten, effizientes, b
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen sind in `tests/test_claims.py` nachgerechnet; die Tabellen werden dort Zeile für Zeile gegen diese Datei geprüft (`tools/readme_rows.py` erzeugt sie). Die Aufzählung ist vollständig (keine Stichprobe), nur die Zufallsdynamik hat feste Seeds. Raster: δ ∈ {0,3; 0,5; 0,7; 0,9}, c = 0,02 bis 1,58 in Schritten von 0,02 (316 Zellen je n).
+Alle Zahlen sind in `tests/test_claims.py` nachgerechnet; die Tabellen werden dort Zeile für Zeile gegen diese Datei geprüft (`tools/readme_rows.py` erzeugt sie). Die Aufzählung ist vollständig (keine Stichprobe), nur die Zufallsdynamik hat feste Seeds. Die Prozentwerte sind Anteile der Rasterzellen, keine Wahrscheinlichkeiten, und hängen am gewählten Raster. Raster: δ ∈ {0,3; 0,5; 0,7; 0,9}, c = 0,02 bis 1,58 in Schritten von 0,02 (316 Zellen je n).
 
 **Tabelle 1: Lücke.** Zellen mit einem paarweise stabilen Netz; Zellen, in denen das beste stabile Netz nicht effizient ist; Zellen mit positivem Optimum und davon die, in denen das beste stabile Netz das leere ist; Preis der Stabilität (effizient / bestes stabiles, nur wo dieses positiv ist): Zahl der Zellen, Median, Maximum.
 
@@ -79,7 +79,7 @@ Die zwei Gleichstände bei n = 6 liegen genau auf der Schwelle $c = \delta + (n-
 | 0,9 | 0,50 | 0,8 % | 95 % | sonstige zusammenhängend (286 von 400) |
 | 0,9 | 0,95 | 0,0 % | 0 % | leer (400 von 400) |
 
-Die Dynamik trifft den effizienten Stern in höchstens 1 % der Läufe, erreicht aber im Median 84 bis 96 % des Optimums (Zellen mit c < δ). Bei c ≥ δ endet **jeder** Lauf im leeren Netz: Keine einzelne Verbindung lohnt sich, obwohl der Stern gemeinsam gut wäre.
+Die Dynamik trifft den effizienten Stern in höchstens 1 % der Läufe (die 0,8 % sind 3 von 400 Läufen und in allen vier Zellen gleich, weil der Seed gleich ist; mit mehr unabhängigen Läufen liegt der Anteil bei etwa 0,6 bis 0,8 %), erreicht aber im Median 84 bis 96 % des Optimums (Zellen mit c < δ). Bei c ≥ δ endet **jeder** Lauf im leeren Netz: Keine einzelne Verbindung lohnt sich, obwohl der Stern gemeinsam gut wäre.
 
 **Tabelle 5: Brücke Ausfallrisiko (Stück 6)** (n = 6, Puffer b = 0,1). Dieselben Gestalten als Zahlungsnetz (jeder Betrieb schuldet seinen Nachbarn gleich viel), eine Firma verliert s ihrer externen Mittel; mittlerer Ausfallanteil über alle Positionen des Schocks.
 
@@ -90,7 +90,7 @@ Die Dynamik trifft den effizienten Stern in höchstens 1 % der Läufe, erreicht 
 | Kreis | 16,7 % | 83,3 % | 100,0 % | 100,0 % |
 | vollständig | 16,7 % | 16,7 % | 100,0 % | 100,0 % |
 
-Das beste stabile Netz der Zelle δ = 0,5, c = 0,55 (der Kreis) ist das **anfälligste**, das effiziente (der Stern) das robusteste. Das hängt an der Annahme aus Stück 6, dass Firmen mit wenigen Forderungen mehr externe Mittel haben (die Blätter des Sterns halten viel).
+Das beste stabile Netz der Zelle δ = 0,5, c = 0,55 (der Kreis) ist bei s ≥ 0,6 deutlich anfälliger als das effiziente (der Stern, dort das robusteste); beim größten Schock ist das vollständige Netz ebenso anfällig wie der Kreis, und bei s = 0,3 ist der Pfad robuster als der Stern. Das hängt an der Annahme aus Stück 6, dass Firmen mit wenigen Forderungen mehr externe Mittel haben (die Blätter des Sterns halten viel).
 
 **Tabelle 6: Brücke Netzwerkspiel (Stück 3).** Nutzen $x_i^2/2 - c\,\text{Grad}_i$ mit $x = (I - \delta_g A)^{-1}\mathbf 1$; Kosten c = 0,1 bis 11,9 in Schritten von 0,1. Zellen und Zellen, in denen das beste stabile Netz nicht effizient ist.
 
@@ -101,11 +101,11 @@ Das beste stabile Netz der Zelle δ = 0,5, c = 0,55 (der Kreis) ist das **anfäl
 | 6 | 0,10 | 119 | 0 |
 | 6 | 0,15 | 119 | 0 |
 
-Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke: Jede weitere Verbindung lohnt für beide, und stabil und effizient fallen zusammen. Das ist ein **Gegenbefund** zum Verbindungsmodell mit Abklingen; er gilt nur für diese Nutzenform, diese δ und n = 5, 6.
+Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke. In 452 dieser Zellen (Kosten ab etwa 0,2 bis 0,6) lohnt sich keine Verbindung, das leere Netz ist stabil und effizient, das Ergebnis ist dort trivial; in den 24 Zellen mit Verbindungen fallen stabil und effizient zusammen. Das ist ein **Gegenbefund** zum Verbindungsmodell mit Abklingen; er gilt nur für diese Nutzenform, diese δ und n = 5, 6.
 
 ## Ehrliche Grenzen
 
-- **n höchstens 6.** Für n = 7 hat die Aufzählung über zwei Millionen beschriftete Netze; die vektorisierte Fassung ist dafür zu groß. Die Lücke wächst mit n, die Quoten gelten also nicht für größere Netze.
+- **n höchstens 6.** Für n = 7 hat die Aufzählung über zwei Millionen beschriftete Netze; die vektorisierte Fassung ist dafür zu groß. Die Lücke wuchs von n = 4 bis n = 6 (drei Werte, ein festes Kostenraster); für größere n ist das nicht belegt, die Quoten gelten also nicht für größere Netze.
 - **Beidseitige Zustimmung, gleiche Betriebe, Kosten je Verbindung fest.** Einseitiges Kaufen (Bala und Goyal 2000; Fabrikant u. a. 2003) ist ein anderes Spiel und nicht gerechnet; Kostenteilung und Verhandlung fehlen.
 - **Zufallsdynamik nur in sieben Zellen mit je 400 Läufen,** ohne Fehler im Verhalten (Jackson und Watts 2002 untersuchen solche Fehler und finden, dass sie unter den stabilen Netzen auswählen); „keine Zyklen“ gilt für dieses Modell und n ≤ 6.
 - **Die Aussage zu Stück 6** (Kreis anfällig, Stern robust) hängt an der Modellannahme der externen Mittel und an einem einzelnen Schock; sie ist kein Satz über Netze. **Die Aussage zu Stück 3** gilt für die gerechneten δ und n.
@@ -119,7 +119,7 @@ Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke: Jede weitere 
 - **Randfälle:** n = 2, alle Reglergrenzen mit allen acht Netzwahlen, Gleichstand bei der Wahl des effizienten Netzes, Zellen am Rand, Worst-Case bei n = 6.
 - **Verdikte** als reine Funktionen an handgesetzten Werten; **Presets, Layout, AppTest-Rauchtest** (jeder Button, jeder Regler an Minimum und Maximum), **Footer**, **Laufzeit-Importe**.
 - **Behauptungen:** `tests/test_claims.py` rechnet jede Zahl dieser Datei nach.
-- **Umfang:** 89 Tests, rund viereinhalb Minuten (AppTest, vollständige Aufzählung aller Netze, Orakel mit networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
+- **Umfang:** 89 Tests, rund 520 Sekunden (AppTest, vollständige Aufzählung aller Netze, Orakel mit networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
 - **Nicht gelaufen:** Mutationstests (seit 2026-10-28 nicht mehr Teil des Ablaufs); die Aussagenprüfung durch unabhängige Prüfer steht noch aus.
 
 ## Dateistruktur

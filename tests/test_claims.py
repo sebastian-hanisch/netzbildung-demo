@@ -75,7 +75,11 @@ def test_fragility_claims_of_the_readme():
     assert rows["Kreis"][-1] == 100.0 and rows["Stern"][-1] < rows["Pfad"][-1] < rows["Kreis"][-1]
     cell = ev.cell_stats(6, 0.5, 0.55)
     assert [C.SHAPES[k] for k in cell["eff_codes"]] == ["Stern"] and [C.SHAPES[k] for k in cell["best_codes"]] == ["Kreis"]
-    assert "(der Kreis) ist das **anfälligste**, das effiziente (der Stern) das robusteste" in README
+    names = [r["shape"] for r in ev.fragility_table(6)]
+    shocks = {r["shape"]: r["values"] for r in ev.fragility_table(6)}
+    assert shocks["Kreis"][-1] == shocks["vollständig"][-1] == 100.0 and shocks["Pfad"][0] < shocks["Stern"][0]
+    assert all(shocks["Stern"][i] < min(shocks[s][i] for s in names if s != "Stern") for i in (1, 2, 3))
+    assert "(der Kreis) ist bei s ≥ 0,6 deutlich anfälliger als das effiziente (der Stern, dort das robusteste)" in README
 
 
 def test_game_claims_of_the_readme():

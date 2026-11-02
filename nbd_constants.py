@@ -57,7 +57,7 @@ PRESETS = {
 }
 PRESET_HELP = {
     "Standardfall (Voreinstellung)": "Sechs Betriebe, δ = 0,5, c = 0,55: Das beste stabile Netz ist ein Kreis, das effiziente ein Stern.",
-    "Der Stern ist effizient, aber nicht stabil": "Dieselbe Zelle, aber der Stern wird angezeigt: Die Blätter würden sich untereinander verbinden oder die Verbindung kappen, der Prüfer sagt, wer.",
+    "Der Stern ist effizient, aber nicht stabil": "Dieselbe Zelle, aber der Stern wird angezeigt: Das Zentrum würde eine Verbindung gern kappen, der Prüfer sagt, welche.",
     "Das Netz entsteht nicht": "Bei c = 0,8 > δ lohnt sich keine einzelne Verbindung: Das beste stabile Netz ist das leere, obwohl der Stern gemeinsam gut wäre.",
     "Zufallsdynamik": "Betriebe verbinden und trennen sich in zufälliger Reihenfolge, wenn es sich lohnt: Das erreichte Netz ist stabil, meist aber kein Stern.",
     "Niedrige Kosten: vollständig": "Bei c unter δ − δ² verbindet sich jedes Paar: Das vollständige Netz ist effizient und das einzige stabile.",
