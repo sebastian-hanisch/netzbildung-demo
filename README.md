@@ -1,7 +1,6 @@
 # Netzbildung: wer verbindet sich mit wem? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-netzbildung-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-netzbildung-demo.streamlit.app/)**
 
 Stück 5, das letzte der Reihe **Spiele auf Netzen** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“, **Zusammenfluss** der Stücke [netzwerkspiel-demo](https://github.com/sebastian-hanisch/netzwerkspiel-demo) (Stück 3), [oeffentliche-gueter-netz-demo](https://github.com/sebastian-hanisch/oeffentliche-gueter-netz-demo) (Stück 4) und [zahlungsketten-demo](https://github.com/sebastian-hanisch/zahlungsketten-demo) (Stück 6). Anders als die Fall-Demos zeigt sie **ein** Verfahren an einem wachsenden Beispiel: das **Verbindungsmodell** von Jackson und Wolinsky mit **paarweiser Stabilität**. Vehikel: Betriebe (Spediteure, Subunternehmer) entscheiden, mit wem sie sich vernetzen; eine Verbindung kostet beide, der Nutzen eines anderen Betriebs klingt mit dem Abstand ab. Es gibt keine Daten echter Betriebe.
 
@@ -172,4 +171,4 @@ Gebaut mit Streamlit, Plotly und NumPy.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Spiele auf Netzen: vom Netzspiel zur Netzbildung](https://sebastianhanisch.net/konzepte-spiele-auf-netzen.html).
