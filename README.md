@@ -12,7 +12,7 @@ Bisher waren die Netze gegeben. Hier entstehen sie, und jede Verbindung braucht 
 
 - **Der Plan nannte „in 33 % der Zellen ist das beste stabile Netz nicht effizient“ für n = 6 mit 116 Zellen aus einer ersten Vormessung.** Mit dem Raster dieser Demo (4 Werte von δ, 79 Kosten, 316 Zellen je n) sind es 23 / 30 / 35 % für n = 4 / 5 / 6 (Anteile der Rasterzellen, 74 / 94 / 110 von 316), die Lücke wächst also von n = 4 bis n = 6 (Tabelle 1).
 - **Das Netz entsteht gar nicht:** Im größeren Teil dieser Lücke ist das beste stabile Netz das **leere** (bei n = 6 in 96 der 110 Lückenzellen; bezogen auf die Zellen mit positivem Optimum sind es 96 von 230). Der „Preis der Stabilität“ ist dort unbegrenzt und wird deshalb nur für die Zellen berichtet, in denen das beste stabile Netz positive Wohlfahrt hat.
-- **Handformeln von Jackson und Wolinsky** (aus der Sekundärquelle) stimmen mit der Aufzählung überein, mit zwei Ausnahmen genau auf der Schwelle, wo zwei Netze gleich gut sind (Tabelle 2).
+- **Handformeln von Jackson und Wolinsky** (nach Jacksons Übersicht von 2003) stimmen mit der Aufzählung überein, mit zwei Ausnahmen genau auf der Schwelle, wo zwei Netze gleich gut sind (Tabelle 2).
 - **Der Gegenbefund zu Stück 3 und der Befund zu Stück 6** (Tabellen 5 und 6) stehen im Plan als Brücken; sie sind hier gemessen.
 
 ## Modell
@@ -64,7 +64,7 @@ Die zwei Gleichstände bei n = 6 liegen genau auf der Schwelle $c = \delta + (n-
 | 0,7 | 0,40 | Stern | 12,80 | Stern | 12,80 | 5 |
 | 0,9 | 0,95 | Stern | 15,70 | leer | 0,00 | 1 |
 
-**Verbessernde Pfade.** Der Graph der verbessernden Wechsel (hinzufügen: einer strikt, der andere schwach besser; kappen: ein Beteiligter strikt besser) hat in **0 von 948 Zellen** (n = 4, 5, 6 mal 316) einen Zyklus. Jackson und Watts (2002) zeigen laut Abstract, dass Zyklen auftreten können; in diesem Modell und bei diesen n fanden sie sich nicht.
+**Verbessernde Pfade.** Der Graph der verbessernden Wechsel (hinzufügen: einer strikt, der andere schwach besser; kappen: ein Beteiligter strikt besser) hat in **0 von 948 Zellen** (n = 4, 5, 6 mal 316) einen Zyklus. Zyklen sind möglich: Jackson und Watts (2002) zeigen an einem Tauschbeispiel, dass es kein paarweise stabiles Netz geben kann (nach Jacksons Übersicht von 2003); in diesem Modell und bei diesen n fanden sich keine.
 
 **Tabelle 4: Zufallsdynamik** (n = 6, 400 Läufe je Zelle, ab dem leeren Netz, zufälliger verbessernder Wechsel bis zu einem stabilen Netz). Anteil der Läufe, die im effizienten Netz enden; Wohlfahrt im Median relativ zum Optimum; häufigste erreichte Gestalt.
 
@@ -78,7 +78,7 @@ Die zwei Gleichstände bei n = 6 liegen genau auf der Schwelle $c = \delta + (n-
 | 0,9 | 0,50 | 0,8 % | 95 % | sonstige zusammenhängend (286 von 400) |
 | 0,9 | 0,95 | 0,0 % | 0 % | leer (400 von 400) |
 
-Die Dynamik trifft den effizienten Stern in höchstens 1 % der Läufe (die 0,8 % sind 3 von 400 Läufen und in allen vier Zellen gleich, weil der Seed gleich ist; mit mehr unabhängigen Läufen liegt der Anteil bei etwa 0,6 bis 0,8 %), erreicht aber im Median 84 bis 96 % des Optimums (Zellen mit c < δ). Bei c ≥ δ endet **jeder** Lauf im leeren Netz: Keine einzelne Verbindung lohnt sich, obwohl der Stern gemeinsam gut wäre.
+Die Dynamik trifft den effizienten Stern in höchstens 1 % der Läufe (die 0,8 % sind 3 von 400 Läufen und in allen vier Zellen gleich: Der exakte Anteil dieser Zufallsdynamik ist in jeder der vier Zellen 0,63 %, und der Seed ist derselbe), erreicht aber im Median 84 bis 96 % des Optimums (Zellen mit c < δ). Bei c ≥ δ endet **jeder** Lauf im leeren Netz: Keine einzelne Verbindung lohnt sich, obwohl der Stern gemeinsam gut wäre.
 
 **Tabelle 5: Brücke Ausfallrisiko (Stück 6)** (n = 6, Puffer b = 0,1). Dieselben Gestalten als Zahlungsnetz (jeder Betrieb schuldet seinen Nachbarn gleich viel), eine Firma verliert s ihrer externen Mittel; mittlerer Ausfallanteil über alle Positionen des Schocks.
 
@@ -100,15 +100,15 @@ Das beste stabile Netz der Zelle δ = 0,5, c = 0,55 (der Kreis) ist bei s ≥ 0,
 | 6 | 0,10 | 119 | 0 |
 | 6 | 0,15 | 119 | 0 |
 
-Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke. In 452 dieser Zellen (Kosten ab etwa 0,2 bis 0,6) lohnt sich keine Verbindung, das leere Netz ist stabil und effizient, das Ergebnis ist dort trivial; in den 24 Zellen mit Verbindungen fallen stabil und effizient zusammen. Das ist ein **Gegenbefund** zum Verbindungsmodell mit Abklingen; er gilt nur für diese Nutzenform, diese δ und n = 5, 6.
+Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke. In 452 dieser Zellen ist das leere Netz stabil und effizient (je nach n und δ ab Kosten zwischen 0,3 und 1,5; in zwei dieser Zellen ist das vollständige Netz gleich gut), das Ergebnis ist dort trivial; in den übrigen 24 Zellen sind nur Netze mit Verbindungen effizient, und auch dort ist das beste stabile Netz effizient. Das ist ein **Gegenbefund** zum Verbindungsmodell mit Abklingen; er gilt nur für diese Nutzenform, diese δ und n = 5, 6.
 
 ## Ehrliche Grenzen
 
 - **n höchstens 6.** Für n = 7 hat die Aufzählung über zwei Millionen beschriftete Netze; die vektorisierte Fassung ist dafür zu groß. Die Lücke wuchs von n = 4 bis n = 6 (drei Werte, ein festes Kostenraster); für größere n ist das nicht belegt, die Quoten gelten also nicht für größere Netze.
 - **Beidseitige Zustimmung, gleiche Betriebe, Kosten je Verbindung fest.** Einseitiges Kaufen (Bala und Goyal 2000; Fabrikant u. a. 2003) ist ein anderes Spiel und nicht gerechnet; Kostenteilung und Verhandlung fehlen.
-- **Zufallsdynamik nur in sieben Zellen mit je 400 Läufen,** ohne Fehler im Verhalten (Jackson und Watts 2002 untersuchen solche Fehler und finden, dass sie unter den stabilen Netzen auswählen); „keine Zyklen“ gilt für dieses Modell und n ≤ 6.
+- **Zufallsdynamik nur in sieben Zellen mit je 400 Läufen,** ohne Fehler im Verhalten (Jackson und Watts 2002 untersuchen solche Fehler; nach Jacksons Übersicht wählt die Dynamik dann unter den stabilen Netzen aus); „keine Zyklen“ gilt für dieses Modell und n ≤ 6.
 - **Die Aussage zu Stück 6** (Kreis anfällig, Stern robust) hängt an der Modellannahme der externen Mittel und an einem einzelnen Schock; sie ist kein Satz über Netze. **Die Aussage zu Stück 3** gilt für die gerechneten δ und n.
-- **Quellen:** Jackson und Wolinsky 1996 nur über Titel, Abstract und Sekundärquelle (Seiten und Bandnummer sind nicht bestätigt); alle Literaturangaben beruhen auf Titel und Abstract, nicht auf Volltexten.
+- **Quellen:** Gelesen ist Jacksons Übersicht *A Survey of Models of Network Formation* (November 2003, web.stanford.edu/~jacksonm/netsurv.pdf); Jackson und Wolinsky 1996, Jackson und Watts 2002 sowie Bala und Goyal 2000 sind nach ihr zitiert, das Spiel von Fabrikant u. a. 2003 nach Friedrich u. a. (arXiv:2207.03798). Die Originalarbeiten sind nicht gelesen.
 
 ## Verifikation
 
@@ -118,7 +118,7 @@ Mit Komplementen gibt es **in keiner der 476 Zellen** eine Lücke. In 452 dieser
 - **Randfälle:** n = 2, alle Reglergrenzen mit allen acht Netzwahlen, Gleichstand bei der Wahl des effizienten Netzes, Zellen am Rand, Worst-Case bei n = 6.
 - **Verdikte** als reine Funktionen an handgesetzten Werten; **Presets, Layout, AppTest-Rauchtest** (jeder Button, jeder Regler an Minimum und Maximum), **Footer**, **Laufzeit-Importe**.
 - **Behauptungen:** `tests/test_claims.py` rechnet jede Zahl dieser Datei nach.
-- **Umfang:** 89 Tests, rund 520 Sekunden (AppTest, vollständige Aufzählung aller Netze, Orakel mit networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
+- **Umfang:** 95 Tests, rund 520 Sekunden (AppTest, vollständige Aufzählung aller Netze, Orakel mit networkx); `tools/readme_rows.py` ist kein Test, sondern erzeugt die Tabellen, die `test_claims.py` prüft.
 - **Nicht gelaufen:** Mutationstests (seit 2026-10-28 nicht mehr Teil des Ablaufs); die Aussagenprüfung durch unabhängige Prüfer steht noch aus.
 
 ## Dateistruktur

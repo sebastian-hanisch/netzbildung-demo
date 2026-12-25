@@ -100,3 +100,53 @@ def test_hand_values_named_in_the_readme():
 
 def test_the_planned_figure_of_the_first_pre_measurement_is_named_correctly():
     assert "33 %" in README and "116 Zellen" in README
+
+
+def test_exact_share_of_the_dynamics_that_ends_in_the_efficient_star():
+    """Absorptionswahrscheinlichkeit ab dem leeren Netz (ohne Zufall): in allen vier Zellen mit c < delta gleich 2/315 = 0,63 %."""
+    for d, c in ((d, c) for d, c in R.DYN_CELLS if c < d):
+        u = A.utilities_connections(6, d, c)
+        W = A.welfare(u)
+        succ = A.improving_moves(6, u)
+        done = (succ < 0).all(axis=1)
+        p = np.where(done & (W >= W.max() - 1e-9), 1.0, 0.0)
+        for _ in range(100):
+            p = np.where(done, p, np.where(succ >= 0, p[np.maximum(succ, 0)], 0.0).sum(axis=1) / np.maximum((succ >= 0).sum(axis=1), 1))
+        assert p[0] == pytest.approx(2 / 315, abs=1e-12)
+    assert "in jeder der vier Zellen 0,63 %" in README
+
+
+def test_game_cells_where_the_empty_network_is_efficient():
+    only_empty = tie = 0
+    first = []
+    for n in (5, 6):
+        edges = S.graphs(n)[2].sum(axis=1) / 2
+        for dg in (0.1, 0.15):
+            costs = []
+            for c in C.GAME_COSTS:
+                W = A.welfare(A.utilities_game(n, dg, c))
+                top = np.flatnonzero(W >= W.max() - 1e-9)
+                if (edges[top] == 0).any():
+                    costs.append(c)
+                    tie += bool((edges[top] > 0).any())
+                    only_empty += not (edges[top] > 0).any()
+            first.append(min(costs))
+    assert (only_empty + tie, tie, 4 * len(C.GAME_COSTS) - only_empty - tie) == (452, 2, 24)
+    assert (min(first), max(first)) == (0.3, 1.5)
+    assert "zwischen 0,3 und 1,5" in README
+
+
+@pytest.mark.parametrize("n", [3, 4, 5, 6])
+def test_side_payments_keep_the_star_but_do_not_start_a_network(n):
+    """Grenzen-Zeile der App: gemeinsamer Gewinn einer Verbindung beider Partner (mit Zahlungen zwischen ihnen)."""
+    for d in C.README_DELTAS:
+        for c in C.LANDSCAPE_COSTS:
+            u = A.utilities_connections(n, d, c)
+            empty, one = 0, 1
+            assert (u[one].sum() - u[empty].sum() < 0) == (c > d) or abs(c - d) < 1e-9
+            high = d + (n - 2) * d ** 2 / 2
+            if d - d ** 2 + 1e-9 < c < high - 1e-9:
+                star = S.representative(n, "Stern")
+                for b, (i, j) in enumerate(S.pairs(n)):
+                    other = star ^ (1 << b)
+                    assert u[star, i] + u[star, j] >= u[other, i] + u[other, j] - 1e-9

@@ -197,10 +197,10 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Beidseitige Zustimmung** | Zahlt nur einer die Verbindung (einseitiges Kaufen, Bala und Goyal 2000; Fabrikant u. a. 2003), ist es ein anderes Spiel mit anderen Gleichgewichten. | – |
-| **Alle Betriebe gleich** | Verschieden große Betriebe verändern, wer Hub wird; die Handformeln gelten nur für gleiche. | – |
+| **Alle Betriebe gleich** | Verschieden große Betriebe sind nicht gerechnet; die Handformeln und alle Zahlen hier gelten für gleiche. | – |
 | **Nutzen klingt mit dem Abstand ab, Kosten je Verbindung fest** | Andere Nutzenformen ändern die Schwellen und die Lücke; mit dem Nutzen des Netzwerkspiels verschwindet sie hier (Experiment 4). | Stück 3 (Netzwerkspiel) |
 | **n höchstens 6** | Größere Netze werden nicht aufgezählt (n = 7 hat über zwei Millionen beschriftete Netze); die Lücke wuchs von n = 4 bis n = 6 (Tabellen der README), für größere n ist das nicht belegt. | – |
-| **Keine Kostenteilung, keine Verhandlung** | Ausgleichszahlungen könnten das leere Netz verhindern. | Verhandeln-Linie |
+| **Keine Kostenteilung, keine Verhandlung** | Mit Ausgleichszahlungen zwischen zwei Partnern ließe sich ein bestehender Stern halten, solange er effizient ist. Das leere Netz bliebe bei $c > \\delta$ trotzdem stabil: Eine erste Verbindung bringt beiden zusammen $2(\\delta - c) < 0$. Nicht Teil der Demo. | Verhandeln-Linie |
 | **Zufallsdynamik ohne Fehler** | Mit Fehlern (Jackson und Watts 2002) wählt die Dynamik unter den stabilen Netzen und Zyklen; das ist nicht gerechnet. | – |
 | **Ausfallrisiko aus Stück 6** | Die Robustheit des Sterns hängt an der Annahme, dass Firmen mit wenigen Forderungen mehr externe Mittel haben. | Stück 6 (Zahlungsketten) |
 """
@@ -223,9 +223,11 @@ $c = \delta + (n-2)\delta^2/2$ sind Stern und leeres Netz gleich gut. Der Stern 
 
 **Zusammenfluss.** *Stück 3:* Nutzen $u_i = x_i^2/2 - c\,\deg_i$ mit $x = (I - \delta_g A)^{-1}\mathbf 1$. *Stück 6:* Das Netz als Zahlungsnetz $W_{ij} = a_{ij}/\deg_i$, Verrechnung nach Eisenberg und Noe, ein Schock $s$ auf eine Firma.
 
-**Literatur** (nur Titel, Abstract und Sekundärquellen geprüft, keine Volltexte). Jackson, Wolinsky: *A Strategic Model of Social and Economic Networks.* Journal of Economic Theory, 1996.
+**Literatur.** Gelesen ist Jacksons Übersicht *A Survey of Models of Network Formation: Stability and Efficiency* (Fassung vom November 2003, frei unter web.stanford.edu/~jacksonm/netsurv.pdf): paarweise Stabilität,
+Schwellen des Verbindungsmodells, verbessernde Pfade und Dynamik mit Fehlern. Die Originalarbeiten sind hier nach dieser Übersicht zitiert: Jackson, Wolinsky: *A Strategic Model of Social and Economic Networks.* Journal of Economic Theory 71, 1996, S. 44–74.
 Jackson, Watts: *The Evolution of Social and Economic Networks.* Journal of Economic Theory 106(2), 2002, S. 265–295.
-Bala, Goyal: *A Noncooperative Model of Network Formation.* Econometrica 68(5), 2000, S. 1181–1229 (anderes Spiel: einseitiges Kaufen, nur Einordnung).
+Bala, Goyal: *A Non-Cooperative Model of Network Formation.* Econometrica 68, 2000 (gerichtete Variante mit einseitigen Verbindungen, nur Einordnung).
+Das Netzerzeugungsspiel von Fabrikant u. a. (2003) ist nach der Beschreibung bei Friedrich u. a. (arXiv:2207.03798) eingeordnet: Jeder kauft seine Verbindungen allein.
         """
     )
 
