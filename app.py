@@ -84,6 +84,19 @@ Weiter unten: vier Abschnitte **🔬 Experiment**, **🚧 Wo die Annahmen enden*
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wer-verbindet-sich-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Betriebe entscheiden, mit wem sie sich verbinden. Jede Verbindung kostet beide Seiten. Sie entsteht nur, wenn beide zustimmen, und jede Seite kann sie allein beenden. Auch die Kontakte der Kontakte nützen, aber weniger, je weiter sie entfernt sind.
+
+**Paarweise stabil** heißt ein Netz, in dem niemand eine Verbindung beenden und kein Paar eine neue eingehen will. **Effizient** heißt das Netz mit dem größten gemeinsamen Nutzen. Die Demo zeigt, wann beides auseinanderfällt: Ein Stern kann am besten sein, doch sein Zentrum trägt hohe Kosten und kündigt. Dann bleibt oft nur das leere Netz stabil. Alle Betriebe sind erfunden, es gibt keine Daten echter Firmen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wer-verbindet-sich-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Netzbildung", expanded=True):
     st.markdown(
         """
@@ -209,6 +222,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wer-verbindet-sich-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Betriebe, ein Abklingfaktor $\delta$ und Kosten $c$ je Verbindung. Gesucht sind die paarweise stabilen Netze und das Netz mit der größten Wohlfahrt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $g$, $ij$ | Netz als Menge von Verbindungen; Verbindung zwischen den Betrieben $i$ und $j$ |
+| $d_g(i,j)$ | Zahl der Verbindungen auf dem kürzesten Weg von $i$ nach $j$ im Netz $g$ |
+| $\delta$ | Anteil des Nutzens, der bei jedem Schritt auf dem Weg bleibt (zwischen 0 und 1) |
+| $c$ | Kosten, die jeder der beiden Betriebe für seine Verbindung zahlt |
+| $\deg_g(i)$ | Zahl der Verbindungen von Betrieb $i$ |
+| $u_i(g)$, $W(g)$ | Nutzen von Betrieb $i$; Wohlfahrt, also die Summe aller Nutzen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wer-verbindet-sich-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Nutzen.** Ein Netz $g$ ist eine Menge ungeordneter Paare. $u_i(g) = \sum_{j \ne i} \delta^{d_g(i,j)} - c\,\deg_g(i)$ mit $d_g(i,j)$ = Länge des kürzesten Wegs (nicht erreichbar: Summand 0). Wohlfahrt $W(g) = \sum_i u_i(g)$.
